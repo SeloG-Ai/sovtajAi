@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+:root {
+  --font-default: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html, body, #root {
+  width: 100vw;
+  min-height: 100vh;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
+  font-size: 0.9375rem; /* 15px default base size */
+  line-height: 1.375rem; /* 22px default line height */
+  background-color: #f4f6f9;
+}
+
+button, input, select, textarea, .ant-btn, .ant-input, .ant-select, .ant-table, .ant-message {
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
+}
+
+/* ================= HIDE SCROLLBAR UTILITY ================= */
+.scrollbar-hide::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.scrollbar-hide,
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* ================= TRAVELING LIGHT BORDER & REVEAL ANIMATION ================= */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes borderRotate {
+  0% {
+    --border-angle: 0deg;
+  }
+  100% {
+    --border-angle: 360deg;
+  }
+}
+
+@keyframes toastSpringSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate(-120%, 0) scale(0.85);
+    filter: blur(12px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-47%, 0) scale(1.02);
+    filter: blur(0px);
+  }
+  85% {
+    transform: translate(-51%, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.toast-traveling-border {
+  position: fixed;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999999;
+  padding: 18px 44px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  min-width: 440px;
+
+  /* YouTube style traveling light beam border */
+  border: 3px solid transparent !important;
+  background: 
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(from var(--border-angle), #e67e22 0%, #ffbe76 15%, #ffffff 30%, #ffbe76 45%, #e67e22 60%, #e67e22 100%) border-box !important;
+  animation: toastSpringSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards, borderRotate 2.5s linear infinite !important;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* ================= SYSTEM-WIDE UNIFIED BRAND TOAST STYLING (ANTD MESSAGE & CUSTOM) ================= */
+body .ant-message,
+html .ant-message {
+  top: 85px !important;
+  z-index: 999999 !important;
+}
+
+body .ant-message .ant-message-notice,
+html .ant-message .ant-message-notice {
+  padding: 8px 0 !important;
+  text-align: center !important;
+}
+
+body .ant-message .ant-message-notice-content,
+html .ant-message .ant-message-notice-content {
+  padding: 18px 44px !important;
+  border-radius: 20px !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 16px !important;
+  min-width: 440px !important;
+
+  border: 3px solid transparent !important;
+  background: 
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(from var(--border-angle), #e67e22 0%, #ffbe76 15%, #ffffff 30%, #ffbe76 45%, #e67e22 60%, #e67e22 100%) border-box !important;
+  animation: toastSpringSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards, borderRotate 2.5s linear infinite !important;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.22) !important;
+}
+
+body .ant-message .ant-message-custom-content,
+html .ant-message .ant-message-custom-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 16px !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+}
+
+body .ant-message .anticon,
+html .ant-message .anticon {
+  font-size: 24px !important;
+}
+
+body .ant-message .anticon-check-circle,
+body .ant-message .ant-message-success .anticon {
+  color: #e67e22 !important;
+}
+
+body .ant-message .ant-message-error .anticon {
+  color: #ef4444 !important;
+}
+
+body .ant-message .ant-message-info .anticon {
+  color: #e67e22 !important;
+}
+
+/* Ant Design component overrides */
+.custom-ant-input .ant-input-affix-wrapper {
+  background-color: #f4f5f8 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  padding: 10px 16px !important;
+  transition: all 0.2s ease;
+}
+
+.custom-ant-input .ant-input-affix-wrapper:focus-within,
+.custom-ant-input .ant-input-affix-wrapper-focused {
+  background-color: #ffffff !important;
+  border-color: #e05a00 !important;
+  box-shadow: 0 0 0 3px rgba(224, 90, 0, 0.15) !important;
+}
+
+.custom-ant-input .ant-input {
+  background: transparent !important;
+  font-family: var(--font-default) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+}
+
+.custom-ant-input-dark .ant-input-affix-wrapper {
+  background-color: #1e2026 !important;
+  border: 1px solid #2e323b !important;
+  border-radius: 12px !important;
+  padding: 10px 16px !important;
+  color: #fff !important;
+}
+
+.custom-ant-input-dark .ant-input-affix-wrapper:focus-within {
+  border-color: #e05a00 !important;
+  box-shadow: 0 0 0 3px rgba(224, 90, 0, 0.25) !important;
+}
+
+.custom-ant-input-dark .ant-input {
+  background: transparent !important;
+  font-family: var(--font-default) !important;
+  font-size: 0.9375rem !important;
+  color: #fff !important;
+}
+
+/* Marquee infinite animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: 200%;
+  animation: ticker 25s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ================= VEHICLE TABLE PRECISION STYLING ================= */
+.custom-vehicle-table .ant-table {
+  background: transparent !important;
+  font-family: var(--font-default) !important;
+}
+
+.custom-vehicle-table .ant-table-thead > tr > th {
+  background-color: #fafbfc !important;
+  color: #475569 !important;
+  font-family: var(--font-default) !important;
+  font-size: 0.8125rem !important; /* 13px */
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 14px 14px !important;
+  white-space: nowrap;
+}
+
+.custom-vehicle-table .ant-table-tbody > tr > td {
+  padding: 22px 16px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  font-family: var(--font-default) !important;
+  font-size: 0.875rem !important; /* 14px */
+  line-height: 1.45rem !important;
+  vertical-align: middle !important;
+  transition: background-color 0.15s ease;
+}
+
+.custom-vehicle-table .ant-table-tbody > tr:hover > td {
+  background-color: #f8fafc !important;
+}
+
+/* Soft Select Dropdowns */
+.custom-select-cyan .ant-select-selector {
+  background-color: #e0f2fe !important;
+  border: none !important;
+  color: #0284c7 !important;
+  font-family: var(--font-default) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+}
+
+.custom-select-green .ant-select-selector {
+  background-color: #dcfce7 !important;
+  border: none !important;
+  color: #16a34a !important;
+  font-family: var(--font-default) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+}
+
+/* ================= DEMO INTRO & LEVITATING ANIMATIONS ================= */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes floatMid {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-3deg);
+  }
+}
+
+@keyframes floatFast {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15), 0 0 35px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 15px 45px rgba(59, 130, 246, 0.28), 0 0 55px rgba(99, 102, 241, 0.2);
+  }
+}
+
+@keyframes strokeDash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes logoScaleEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-float-mid {
+  animation: floatMid 3.2s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: floatFast 2.6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+.animate-logo-entrance {
+  animation: logoScaleEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.svg-dash-loop {
+  stroke-dasharray: 8 12;
+  animation: strokeDash 1s linear infinite;
+}
+
+@keyframes rotateBorderFast {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animated-border-spinner {
+  position: absolute;
+  inset: -200%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #e05a00 0%,
+    #ff8c00 25%,
+    #ffffff 50%,
+    #ff8c00 75%,
+    #e05a00 100%
+  );
+  animation: rotateBorderFast 2.2s linear infinite;
+}
+
+
+
+

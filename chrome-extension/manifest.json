@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "PertBorsası 5G - API Interceptor",
+  "version": "2.1.0",
+  "description": "Canlı sistemden araç verilerini otomatik yakalar ve lokal demo sisteminize aktarır.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PertBorsası AI Aktarıcı v2.1"
+  }
+}

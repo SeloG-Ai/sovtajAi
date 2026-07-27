@@ -1,0 +1,21 @@
+[
+  { "id": 17, "name": "Arazi Aracı" },
+  { "id": 145, "name": "Bilinmiyor" },
+  { "id": 5, "name": "Binek" },
+  { "id": 144, "name": "Bisiklet" },
+  { "id": 10, "name": "Çekici" },
+  { "id": 149, "name": "Deniz Aracı" },
+  { "id": 14, "name": "Dorse" },
+  { "id": 143, "name": "Elektronik" },
+  { "id": 9, "name": "İş Makinası" },
+  { "id": 8, "name": "Kamyon" },
+  { "id": 12, "name": "Kamyonet" },
+  { "id": 16, "name": "Karavan" },
+  { "id": 18, "name": "Minibüs" },
+  { "id": 11, "name": "Motorsiklet" },
+  { "id": 15, "name": "Otobüs" },
+  { "id": 21, "name": "Özel Amaçlı" },
+  { "id": 147, "name": "SCOOTER" },
+  { "id": 141, "name": "Tanker" },
+  { "id": 19, "name": "Traktör" }
+]
